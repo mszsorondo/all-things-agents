@@ -1,3 +1,4 @@
+import os
 import pm4py
 
 
@@ -50,7 +51,7 @@ lending_bpmn = pm4py.discover_bpmn_inductive(lending_log)
 net, initial_marking, final_marking = pm4py.discover_petri_net_inductive(lending_log)
 
 
-conceptual_model = pm4py.llm.openai_query(f"The following is a description of a business process along with its corresponding DFG model obtained from logs by doing Process Mining on them. Generate a description of the process based exclusively on the provided data, also provide a BPMN model that you induce from analyzing the models and descriptions. \nDescription: {h_billing_description} \nDFG:{h_billing_llm_dfg}\nHeuristics Miner Net: {h_billing_heu_net}", "REMOVED")
+conceptual_model = pm4py.llm.openai_query(f"The following is a description of a business process along with its corresponding DFG model obtained from logs by doing Process Mining on them. Generate a description of the process based exclusively on the provided data, also provide a BPMN model that you induce from analyzing the models and descriptions. \nDescription: {h_billing_description} \nDFG:{h_billing_llm_dfg}\nHeuristics Miner Net: {h_billing_heu_net}", api_key=os.getenv("OPENAI_API_KEY"))
 
 print(conceptual_model)
 

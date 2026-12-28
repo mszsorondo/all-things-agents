@@ -6,9 +6,9 @@ import os
 import shutil
 import json
 from datetime import datetime
+from dotenv import load_dotenv
 
-os.environ["ANTHROPIC_API_KEY"] = "REMOVED"
-os.environ["OPENAI_API_KEY"] = "REMOVED"
+load_dotenv()
 
 hiring_log = hiring = pm4py.read_xes("/home/marco/Escritorio/austral/all-things-agents/pm-samples/benchmark/hiring/hiring_log_high.xes")
 hiring_bpmn = pm4py.discover_bpmn_inductive(hiring_log)

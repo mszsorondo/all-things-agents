@@ -1,3 +1,4 @@
+import os
 import pm4py
 from copy import deepcopy
 import random
@@ -54,7 +55,7 @@ def df_to_key_value_rows(df, max_rows=50):
 # load LLM with the system prompt and drop
 def eval_model(valid_traces, invalid_traces):
     llm = ChatOpenAI(
-    model="gpt-5-nano", api_key="REMOVED")
+    model="gpt-5-nano", api_key=os.getenv("OPENAI_API_KEY"))
     with open("/home/marco/Escritorio/austral/all-things-agents/pm-samples/runs/run_hiring_log_high_20251116_210442/textual_model.txt", "r") as f:
         business_model_description = f.read()
     system_prompt = f"""You are an expert business process analyst. You \

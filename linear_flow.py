@@ -13,16 +13,14 @@ load_dotenv()
 
 # Get keys for your project from the project settings page: https://cloud.langfuse.com
 
-os.environ["LANGFUSE_PUBLIC_KEY"] = "REMOVED"
-os.environ["LANGFUSE_SECRET_KEY"] = "REMOVED"
-os.environ["LANGFUSE_HOST"] = "https://cloud.langfuse.com"
+os.environ.setdefault("LANGFUSE_HOST", "https://cloud.langfuse.com")
 
 langfuse = get_client()
 langfuse_handler = CallbackHandler()
 
 #based on https://langchain-ai.github.io/langgraph/concepts/multi_agent/
 
-model = ChatOpenAI(model="gpt-4o-mini", api_key="REMOVED")
+model = ChatOpenAI(model="gpt-4o-mini", api_key=os.getenv("OPENAI_API_KEY"))
 
 def write_python_code(code: str):
     #tool for coding agent
